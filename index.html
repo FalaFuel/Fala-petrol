@@ -3,76 +3,40 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Fala Petrol v_9_3 — محطة المحروقات والزيوت</title>
+<title>Fala Petrol v_9_5 — محطة المحروقات والزيوت</title>
 <style>
   :root {
-    --navy: #0f172a;
-    --slate: #334155;
-    --muted: #64748b;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --border: #cbd5e1;
-    --amber: #b45309;
-    --amber-bg: #fef3c7;
-    --blue: #0369a1;
-    --green: #15803d;
-    --green-bg: #dcfce7;
-    --red: #b91c1c;
-    --red-bg: #fee2e2;
+    --navy: #0f172a; --muted: #64748b; --bg: #f1f5f9; --card: #ffffff;
+    --border: #cbd5e1; --amber: #b45309; --amber-bg: #fef3c7;
+    --blue: #0369a1; --green: #15803d; --green-bg: #dcfce7;
+    --red: #b91c1c; --red-bg: #fee2e2;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--navy);
-    padding-bottom: 84px;
-  }
-  header {
-    background: var(--navy);
-    color: #fff;
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif; background: var(--bg); color: var(--navy); padding-bottom: 86px; }
+  header { background: var(--navy); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
   .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
   .badge { background: rgba(255,255,255,.15); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
-  .btn {
-    border: none; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  }
+  .btn { border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
   .btn-primary { background: var(--blue); color: #fff; }
   .btn-green { background: var(--green); color: #fff; }
   .btn-amber { background: var(--amber); color: #fff; }
   .btn-red { background: var(--red); color: #fff; }
   .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-  .btn-sm { padding: 6px 10px; font-size: 12px; }
-  .container { max-width: 980px; margin: 0 auto; padding: 14px; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
-  }
-  .card h3 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; }
+  .container { max-width: 1060px; margin: 0 auto; padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-  input, select, textarea {
-    width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px;
-    font-size: 14px; background: #fff; color: var(--navy);
-  }
+  input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; color: var(--navy); }
   .seg { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .seg button {
-    flex: 1; min-width: 75px; padding: 9px 8px; border: 1px solid var(--border);
-    background: #fff; color: var(--navy); border-radius: 8px; font-weight: 700; cursor: pointer;
-  }
+  .seg button { flex: 1; min-width: 75px; padding: 9px 8px; border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 8px; font-weight: 700; cursor: pointer; }
   .seg button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
   .kpi .lbl { font-size: 11px; color: var(--muted); }
-  .kpi .val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .kpi .val { font-size: 17px; font-weight: 800; margin-top: 2px; }
   .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
   .pill-red { background: var(--red-bg); color: var(--red); }
   .pill-amber { background: var(--amber-bg); color: var(--amber); }
@@ -80,36 +44,20 @@
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; text-align: right; }
   th { background: #f8fafc; position: sticky; top: 0; }
-  .table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
-  .nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-    border-top: 1px solid var(--border); display: flex; z-index: 60;
-  }
-  .nav button {
-    flex: 1; padding: 10px 4px; border: none; background: transparent;
-    font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
-  }
+  .table-wrap { max-height: 400px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; z-index: 60; }
+  .nav button { flex: 1; padding: 10px 4px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
   .nav button.active { color: var(--blue); border-top: 3px solid var(--blue); }
-  .toast {
-    position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
-    background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; z-index: 100; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.25);
-  }
+  .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
   .hidden { display: none !important; }
   .ltr { direction: ltr; unicode-bidi: embed; }
-  .search-results { border: 1px solid var(--border); border-radius: 8px; max-height: 180px; overflow: auto; background: #fff; }
-  .search-item { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13px; }
-  .search-item:hover, .search-item.selected { background: #e0f2fe; }
-  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 14px; }
-  .modal { background: #fff; border-radius: 14px; max-width: 680px; width: 100%; max-height: 85vh; overflow: auto; padding: 16px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 88vh; overflow: auto; padding: 16px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <span>⛽ Fala Petrol</span>
-    <span class="badge ltr">v_9_3</span>
-  </div>
+  <div class="brand"><span>⛽ Fala Petrol</span><span class="badge ltr">v_9_5</span></div>
   <div style="display:flex;gap:8px;align-items:center;">
     <span id="dbCount" class="badge"></span>
     <button class="btn btn-sm btn-outline" onclick="togglePin()">🔒 إدارة</button>
@@ -118,7 +66,7 @@
 <div id="toast" class="toast"></div>
 
 <div class="container">
-  <!-- TAB 1: NEW LOG -->
+  <!-- TAB 1: LOG -->
   <section id="tab-log">
     <div class="card">
       <div class="seg" id="catSeg">
@@ -127,24 +75,15 @@
         <button data-cat="Oil" onclick="setCat('Oil')">غيار زيت / Oil</button>
         <button data-cat="Grease" onclick="setCat('Grease')">تشحيم / Grease</button>
       </div>
-
       <div class="grid-2">
-        <div>
-          <label>التاريخ / Date</label>
-          <input type="date" id="logDate" onchange="renderTodayLogs(); updateMeterCheckPreview();" />
-        </div>
-        <div>
-          <label>بحث سريع عن المعدة (كود أو اسم)</label>
-          <input type="text" id="eqSearch" placeholder="مثال: E-2, TM-8, P-2, مولد..." oninput="filterEqList()" />
-        </div>
+        <div><label>التاريخ / Date</label><input type="date" id="logDate" onchange="renderTodayLogs(); updateMeterCheckPreview();" /></div>
+        <div><label>بحث سريع (كود، اسم، أو موظف)</label><input type="text" id="eqSearch" placeholder="مثال: E-2, P-4, EMP-01, جعفر..." oninput="filterEqList()" /></div>
       </div>
-
       <div style="margin-top:8px;">
-        <label>المعدة / البند المختار</label>
+        <label>المعدة / الموظف المختار</label>
         <select id="eqSelect" onchange="onEqChange()"></select>
         <div id="eqMeta" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
       </div>
-
       <div id="dieselOpts" class="grid-2" style="margin-top:10px;">
         <div>
           <label>المصدر / Source</label>
@@ -158,51 +97,21 @@
           <button class="btn btn-amber" style="width:100%;" onclick="quickTransferPickup()">🔄 تحويل مازوت للبيك أب</button>
         </div>
       </div>
-
       <div id="oilOpts" class="grid-2 hidden" style="margin-top:10px;">
-        <div>
-          <label>نوع العملية / Mode</label>
-          <select id="oilMode">
-            <option value="TOPUP">تزويد فقط (Top-Up)</option>
-            <option value="CHANGE">غيار زيت كامل (يحدّث عداد آخر غيار)</option>
-          </select>
-        </div>
-        <div>
-          <label>نوع الزيت (اختياري)</label>
-          <input type="text" id="oilType" placeholder="مثال: 15W40, HM 68" />
-        </div>
+        <div><label>نوع العملية</label><select id="oilMode"><option value="TOPUP">تزويد فقط (Top-Up)</option><option value="CHANGE">غيار زيت كامل</option></select></div>
+        <div><label>نوع الزيت</label><input type="text" id="oilType" placeholder="15W40, HM 68..." /></div>
       </div>
-
-      <div id="qtyBox" style="margin-top:10px;">
-        <label>الكمية (ليتر) / Qty (L)</label>
-        <input type="number" step="0.1" id="logQty" placeholder="0.0" />
+      <div id="qtyBox" style="margin-top:10px;"><label>الكمية (ليتر)</label><input type="number" step="0.1" id="logQty" placeholder="0.0" /></div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div id="mBox" class="hidden"><label>كم (km) — السابق: <span id="prevKm" class="ltr">-</span></label><input type="number" step="0.1" id="afterKm" /></div>
+        <div id="eBox" class="hidden"><label>ساعات المحرك — السابق: <span id="prevE" class="ltr">-</span></label><input type="number" step="0.1" id="afterE" /></div>
+        <div id="pBox" class="hidden"><label>ساعات المضخة — السابق: <span id="prevP" class="ltr">-</span></label><input type="number" step="0.1" id="afterP" /></div>
       </div>
-
-      <div class="grid-2" style="margin-top:10px;">
-        <div id="mBox" class="hidden">
-          <label>عداد الكيلومتر (km) — السابق: <span id="prevKm" class="ltr">-</span></label>
-          <input type="number" step="0.1" id="afterKm" placeholder="After km" />
-        </div>
-        <div id="eBox" class="hidden">
-          <label>ساعات المحرك (Eng Hrs) — السابق: <span id="prevE" class="ltr">-</span></label>
-          <input type="number" step="0.1" id="afterE" placeholder="After Engine Hrs" />
-        </div>
-        <div id="pBox" class="hidden">
-          <label>ساعات المضخة (Pump Hrs) — السابق: <span id="prevP" class="ltr">-</span></label>
-          <input type="number" step="0.1" id="afterP" placeholder="After Pump Hrs" />
-        </div>
-      </div>
-
       <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
         <input type="checkbox" id="brokenMeter" style="width:auto;" />
         <label for="brokenMeter" style="margin:0;">تجاوز عداد عطلان / مبدّل (Broken Meter Override)</label>
       </div>
-
-      <div style="margin-top:10px;">
-        <label>ملاحظات / نقاط التشحيم</label>
-        <input type="text" id="logNotes" placeholder="ملاحظات أو أجزاء مشحّمة..." />
-      </div>
-
+      <div style="margin-top:10px;"><label>ملاحظات</label><input type="text" id="logNotes" placeholder="ملاحظات أو نقاط التشحيم..." /></div>
       <div style="margin-top:12px;display:flex;gap:8px;">
         <button class="btn btn-green" style="flex:1;" onclick="saveLog()">💾 حفظ الحركة</button>
         <button class="btn btn-outline" onclick="clearLogForm()">مسح</button>
@@ -213,116 +122,137 @@
       <h3><span>حركات اليوم (<span id="todayLabel"></span>)</span><span id="todayCount" class="badge" style="background:#e2e8f0;color:#0f172a;">0</span></h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>الوقت/نوع</th><th>المعدة</th><th>المصدر</th><th>الكمية</th><th>العدادات</th><th>حذف</th></tr></thead>
+          <thead><tr><th>النوع</th><th>الكود</th><th>المصدر</th><th>الكمية</th><th>العدادات</th><th>تعديل</th><th>حذف</th></tr></thead>
           <tbody id="todayLogsBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: STOCK & DAILY PUMP RECONCILIATION -->
+  <!-- TAB 2: STOCK, DAILY CONSUMPTION, CLOSING & RECEIPTS -->
   <section id="tab-stock" class="hidden">
     <div class="card">
-      <h3>أرصدة الخزانات والطرمبات الحالية</h3>
+      <h3>أرصدة الخزانات الحالية</h3>
       <div class="grid-4" id="stockKpis"></div>
+    </div>
+
+    <div class="card">
+      <h3>تجميع استهلاك اليوم (<span id="consDateLabel"></span>)</h3>
+      <div class="grid-4" id="dailyConsKpis"></div>
     </div>
 
     <div class="card">
       <h3>تقفيل عدادات الطرمبات آخر اليوم (Daily Meter Check)</h3>
       <div class="grid-2">
-        <div>
-          <label>عداد طرمبة المازوت نهاية اليوم (السابق: <span id="prevDPump" class="ltr"></span>)</label>
-          <input type="number" step="0.1" id="endDPump" oninput="updateMeterCheckPreview()" />
-        </div>
-        <div>
-          <label>عداد طرمبة البنزين نهاية اليوم (السابق: <span id="prevGPump" class="ltr"></span>)</label>
-          <input type="number" step="0.1" id="endGPump" oninput="updateMeterCheckPreview()" />
-        </div>
+        <div><label>عداد طرمبة المازوت نهاية اليوم (السابق: <span id="prevDPump" class="ltr"></span>)</label><input type="number" step="0.1" id="endDPump" oninput="updateMeterCheckPreview()" /></div>
+        <div><label>عداد طرمبة البنزين نهاية اليوم (السابق: <span id="prevGPump" class="ltr"></span>)</label><input type="number" step="0.1" id="endGPump" oninput="updateMeterCheckPreview()" /></div>
       </div>
       <div id="meterCheckResult" style="margin-top:10px;font-size:13px;"></div>
-      <button class="btn btn-primary" style="margin-top:10px;" onclick="saveMeterCheck()">✅ حفظ تقفيل اليوم</button>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="saveMeterCheck()">✅ حفظ الإغلاق اليومي</button>
+    </div>
+
+    <div class="card">
+      <h3>جدول الإغلاق اليومي (عدادات وكميات الخزانات)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>مازوت طرمبة (فرق)</th><th>بنزين طرمبة (فرق)</th><th>رصيد مازوت</th><th>رصيد بيك أب</th><th>رصيد بنزين</th><th>انحراف مازوت</th></tr></thead>
+          <tbody id="closingBody"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="card">
       <h3>استلام صهريج (مازوت / بنزين)</h3>
       <div class="grid-2">
-        <div>
-          <label>المادة</label>
-          <select id="recFuel">
-            <option value="DIESEL">مازوت (خزان رئيسي)</option>
-            <option value="GASOLINE">بنزين</option>
-          </select>
-        </div>
-        <div>
-          <label>كمية السند (ليتر)</label>
-          <input type="number" step="0.1" id="recSlip" />
-        </div>
-        <div>
-          <label>وزن مملؤ (kg)</label>
-          <input type="number" step="1" id="recWin" oninput="calcWeightLiters()" />
-        </div>
-        <div>
-          <label>وزن فارغ (kg)</label>
-          <input type="number" step="1" id="recWout" oninput="calcWeightLiters()" />
-        </div>
-        <div>
-          <label>الكثافة (Density)</label>
-          <input type="number" step="0.001" id="recDensity" value="0.818" oninput="calcWeightLiters()" />
-        </div>
-        <div>
-          <label>الكمية بالوزن (L)</label>
-          <input type="text" id="recWeightL" readonly />
-        </div>
-        <div>
-          <label>تشييش قبل التفريغ (اختياري)</label>
-          <input type="number" step="0.1" id="recDipBefore" />
-        </div>
-        <div>
-          <label>تشييش بعد التفريغ (اختياري)</label>
-          <input type="number" step="0.1" id="recDipAfter" />
-        </div>
+        <div><label>المادة</label><select id="recFuel"><option value="DIESEL">مازوت (خزان رئيسي)</option><option value="GASOLINE">بنزين</option></select></div>
+        <div><label>كمية السند (L)</label><input type="number" step="0.1" id="recSlip" /></div>
+        <div><label>وزن مملؤ (kg)</label><input type="number" step="1" id="recWin" oninput="calcWeightLiters()" /></div>
+        <div><label>وزن فارغ (kg)</label><input type="number" step="1" id="recWout" oninput="calcWeightLiters()" /></div>
+        <div><label>الكثافة</label><input type="number" step="0.001" id="recDensity" value="0.818" oninput="calcWeightLiters()" /></div>
+        <div><label>الكمية بالوزن (L)</label><input type="text" id="recWeightL" readonly /></div>
+        <div><label>تشييش قبل (اختياري)</label><input type="number" step="0.1" id="recDipBefore" /></div>
+        <div><label>تشييش بعد (اختياري)</label><input type="number" step="0.1" id="recDipAfter" /></div>
       </div>
       <button class="btn btn-green" style="margin-top:10px;" onclick="saveReceipt()">📥 تسجيل الاستلام</button>
     </div>
+
+    <div class="card">
+      <h3>جدول استلامات المحروقات</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>المادة</th><th>السند (L)</th><th>بالوزن (L)</th><th>المضاف (L)</th><th>تشييش قبل/بعد</th></tr></thead>
+          <tbody id="receiptsBody"></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
-  <!-- TAB 3: FLEET & OIL ALERTS -->
+  <!-- TAB 3: FLEET, QUOTAS & MANAGEMENT -->
   <section id="tab-fleet" class="hidden">
     <div class="card">
-      <h3>متابعة غيار زيت المحرك والعدادات (Initial Data محمّلة)</h3>
+      <h3>
+        <span>حصص الموظفين الشهرية (بنزين)</span>
+        <button class="btn btn-sm btn-green" onclick="openAddEquipment('EMP')">+ إضافة موظف بنزين</button>
+      </h3>
+      <div class="table-wrap" style="max-height:260px;">
+        <table>
+          <thead><tr><th>الكود</th><th>الاسم</th><th>الحصة الشهرية</th><th>مستهلك الشهر</th><th>المتبقي</th><th>تعديل</th></tr></thead>
+          <tbody id="quotasBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h3>
+        <span>خارجي / يومية (بنزين بدون حصة شهرية)</span>
+        <button class="btn btn-sm btn-outline" onclick="openAddEquipment('EXT')">+ إضافة خارجي / يومية</button>
+      </h3>
+      <div class="table-wrap" style="max-height:180px;">
+        <table>
+          <thead><tr><th>الكود</th><th>الاسم</th><th>مستهلك الشهر</th><th>ملاحظات</th><th>تعديل</th></tr></thead>
+          <tbody id="extBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>
+        <span>الآليات والعدادات الأولية (قابل للتعديل والإضافة)</span>
+        <button class="btn btn-sm btn-primary" onclick="openAddEquipment('FLEET')">+ إضافة آلية جديدة</button>
+      </h3>
       <div class="grid-4" id="fleetSummary" style="margin-bottom:10px;"></div>
       <div class="grid-2" style="margin-bottom:10px;">
         <input type="text" id="fleetSearch" placeholder="فلترة بالرمز أو الاسم..." oninput="renderFleet()" />
         <select id="fleetFilter" onchange="renderFleet()">
           <option value="ALL">الكل</option>
-          <option value="OVERDUE">متأخر (أحمر)</option>
-          <option value="DUE">قريب (أصفر)</option>
-          <option value="OK">سليم (أخضر)</option>
+          <option value="OVERDUE">متأخر</option>
+          <option value="DUE">قريب</option>
+          <option value="OK">سليم</option>
           <option value="UNSET">غير محدّد</option>
         </select>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr><th>الكود</th><th>الاسم</th><th>وقود</th><th>عداد حالي</th><th>آخر غيار</th><th>الفترة</th><th>الحالة</th><th>كشف</th></tr>
-          </thead>
+          <thead><tr><th>الكود</th><th>الاسم</th><th>وقود</th><th>بداية E/km</th><th>آخر غيار</th><th>الفترة</th><th>الحالة</th><th>إجراء</th></tr></thead>
           <tbody id="fleetBody"></tbody>
         </table>
       </div>
     </div>
 
     <div class="card">
-      <h3>النسخ الاحتياطي وإعادة الضبط</h3>
+      <h3>النسخ الاحتياطي وإرسال واتساب المباشر</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-outline" onclick="exportBackupJSON()">💾 Backup JSON</button>
+        <button class="btn btn-green" onclick="shareBackupWhatsAppDirect()">📲 إرسال احتياط واتساب (مباشر)</button>
+        <button class="btn btn-outline" onclick="exportBackupJSON()">💾 حفظ JSON (ملف)</button>
         <button class="btn btn-outline" onclick="document.getElementById('restoreInput').click()">📂 Restore JSON</button>
         <input type="file" id="restoreInput" accept=".json" class="hidden" onchange="restoreBackupJSON(event)" />
-        <button class="btn btn-red" onclick="resetToInitial()">♻️ إعادة للبيانات الأولية (v_9_3)</button>
+        <button class="btn btn-red" onclick="resetToInitial()">♻️ إعادة للبيانات الأولية (v_9_5)</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: REPORTS & WHATSAPP -->
+  <!-- TAB 4: REPORTS & ALL LOGS -->
   <section id="tab-reports" class="hidden">
     <div class="card">
       <h3>تقرير الواتساب اليومي و CSV</h3>
@@ -331,16 +261,27 @@
         <button class="btn btn-primary" onclick="copyReport()">📋 نسخ التقرير</button>
         <button class="btn btn-outline" onclick="exportCSV()">📥 تصدير CSV</button>
       </div>
-      <textarea id="reportBox" rows="16" readonly style="font-family:monospace;font-size:12px;"></textarea>
+      <textarea id="reportBox" rows="11" readonly style="font-family:monospace;font-size:12px;"></textarea>
+    </div>
+
+    <div class="card">
+      <h3>كل الإدخالات السابقة (تعديل وحذف مع إعادة حساب الخزانات)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>الكود</th><th>المصدر</th><th>الكمية</th><th>العدادات</th><th>تعديل</th><th>حذف</th></tr></thead>
+          <tbody id="allLogsBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 </div>
 
-<div id="eqModal" class="modal-bg hidden" onclick="if(event.target===this)closeEqModal()">
+<!-- MODAL -->
+<div id="modalBg" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h3 id="modalTitle" style="margin:0;"></h3>
-      <button class="btn btn-sm btn-outline" onclick="closeEqModal()">✕</button>
+      <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
     </div>
     <div id="modalBody"></div>
   </div>
@@ -354,38 +295,26 @@
 </nav>
 
 <script>
-const STORAGE_KEY = 'FalaPetrol_v_9_3_State';
+const STORAGE_KEY = 'FalaPetrol_v_9_5_State';
 const ADMIN_PIN = '1234';
 let adminUnlocked = false;
 let currentCat = 'Diesel';
 
-const INITIAL_TANKS = {"mainDiesel": 7365.0, "pickupDiesel": 200.0, "gasoline": 3319.0, "dieselPumpMeter": 547122.0, "gasolinePumpMeter": 175814.9, "cumDiffDiesel": 0.0, "cumDiffGasoline": 0.0};
+const INITIAL_STATE = {"version": "v_9_5", "equipment": [{"code": "E-2", "name": "Excavator CAT 336 DL", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 13862.3, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 13731, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-7", "name": "Mini Excavator CAT 305ECR", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 6927.6, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 6821, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-10", "name": "Mini Excavator Volvo EC55B", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 3413, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3300, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-14", "name": "Excavator CAT 320", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 2411.1, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 2333, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-15", "name": "Excavator CAT 325", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 12782, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12532, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-16", "name": "Excavator CAT M318D", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1700, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "SH-1", "name": "Track Loader CAT 963C", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 13684.4, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-3", "name": "Track Loader CAT 973C", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 13658, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-4", "name": "Shovel CAT IT24F", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 20060.1, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 19873, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-5", "name": "Shovel CAT 950H", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 17031.7, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 16853, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "BH-2", "name": "Backhoe Loader CAT 428F2", "category": "FLEET", "group": "Backhoe / Grader", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "G-1", "name": "Grader CAT 140H", "category": "FLEET", "group": "Backhoe / Grader", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات السكين, مفصل الوسط, أكس الأمامي, عمود النقل", "notes": ""}, {"code": "B-2", "name": "Skid Steer Loader Bobcat 650S", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 9868.8, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10045, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "B-3", "name": "Skid Steer Loader CAT 216B", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 5000.3, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 4894, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "B-4", "name": "Skid Steer Loader CAT 226B", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 5169, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 5101, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "TH-1", "name": "Telehandler JCB 535-125", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 5143, "quota": null, "greasePoints": "بنزات البوم, سلاسل الرفع, أكسات الدركسيون", "notes": ""}, {"code": "R-3", "name": "Combi Roller Dynapac CC1300C", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 158, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 158, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "R-4", "name": "Roller Double Drum CAT CB34", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 205624, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 20491, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "R-5", "name": "Roller Single Drum Dynapac CA250D", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1071, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "F-1", "name": "Paver Dynapac F121-6W", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "سلاسل السحب, الكونفيور, البريمة (Auger), رولمانات", "notes": ""}, {"code": "F-2", "name": "Paver Volvo ABG Titan", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "سلاسل السحب, الكونفيور, البريمة (Auger), رولمانات", "notes": ""}, {"code": "TM-1", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 120695.4, "startE": 11051, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10812, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-2", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1422186, "startE": 24149, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 24074, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-3", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 28460, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-4", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 141910.5, "startE": 12144, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 11790, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-5", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 133853.2, "startE": 11106, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12194, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-6", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10800, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-7", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 22593, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-8", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 21674, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-9", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 566605.2, "startE": 34892, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 34721, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "P-1", "name": "Concrete Pump Mercedes LB 2421", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 253580.3, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-2", "name": "Concrete Pump Mercedes Actros", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 560932.6, "startE": 14768, "startP": 24256, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 14695, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-3", "name": "Concrete Pump Mercedes Actros", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 160079.2, "startE": null, "startP": 40626, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-4", "name": "Concrete Pump MAN 4148", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 208421.3, "startE": 33128.1, "startP": 44745, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3180, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-5", "name": "Concrete Pump Mercedes Arocs (Putzmeister, 2023)", "category": "FLEET", "group": "Concrete Pump", "status": "Standby / New", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": "جديدة / احتياط - عدادات البداية 0 عند التشغيل"}, {"code": "BM-1", "name": "Beton Mixer", "category": "FLEET", "group": "Beton Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "BM-2", "name": "Beton Mixer Fiori DB250S", "category": "FLEET", "group": "Beton Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "T-1", "name": "Water Tractor MF 275", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 75012, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, بنزات الهيدروليك, عمود النقل", "notes": ""}, {"code": "T-1P", "name": "Water Pump Engine (WP-1) - T-1 Tank", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "محرك بنزين لمضخة مياه صهريج T-1"}, {"code": "T-2", "name": "Water Tractor MF 575", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 73928, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, بنزات الهيدروليك, عمود النقل", "notes": ""}, {"code": "T-2P", "name": "Water Pump Engine (WP-2) - T-2 Tank", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "محرك بنزين لمضخة مياه صهريج T-2"}, {"code": "L-1", "name": "Lowbed Mercedes 2632-LB", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 7500, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "L-2", "name": "Lowbed Mercedes 3345-MP4", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 36586, "startE": 16281.1, "startP": null, "oilInterval": 7500, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 16033, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-1", "name": "Sixwheel Mercedes Actros", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 350506.2, "startE": null, "startP": null, "oilInterval": 7500, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 347097, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-3", "name": "Sixwheel Mercedes Arocs", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 414452, "startE": 17035.18, "startP": null, "oilInterval": 7500, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 410319, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-4", "name": "Sixwheel Renault Truck K500", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 144164.2, "startE": 5315.8, "startP": null, "oilInterval": 10000, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 133842, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-1", "name": "Pickup Nissan", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 431007, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 430020, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-2", "name": "Pickup Toyota Toyoace Van", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-3", "name": "Pickup Mitsubishi L200", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 134543, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 134472, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-4", "name": "Pickup Mitsubishi Canter", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 192704, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 192294, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-5", "name": "Pickup Mercedes Atego", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 740128.4, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 738396, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-7", "name": "Pickup Mitsubishi Canter Fuso", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 80123, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 76232, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": "المركبة التي تحمل خزان المازوت المحمول (خزان البيك أب للتحويل)"}, {"code": "PU-8", "name": "Pickup Nissan Frontier Crew", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 288632, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 285373, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "C-1", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 186889, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 183771, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-2", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 354775, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 354775, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-3", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 297672, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 297484, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-4", "name": "Rapid Dacia Dokker Van 1.6", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 301545, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 300000, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-5", "name": "Car Renault Sandero 1.6", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 220885, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 219980, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-6", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 224060, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 223113, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-7", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 118239, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 113817, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-8", "name": "Opel Combo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 199315, "startE": null, "startP": null, "oilInterval": 5000, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 195020, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CB-1", "name": "Cement Bulker", "category": "FLEET", "group": "Bulker / Welding", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "M-1", "name": "Welding Motor", "category": "FLEET", "group": "Bulker / Welding", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 4999, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-2", "name": "Generator 15 kVA", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 18310, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-3", "name": "Generator 30 kVA Perkins (مجبل)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 22603.6, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": 22560, "quota": null, "greasePoints": "", "notes": "راجع إذا عليه عداد ساعات"}, {"code": "M-4", "name": "Generator 30 kVA Perkins (Villa)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1877.7, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1501, "quota": null, "greasePoints": "", "notes": "مولد الفيلا - العداد وتنبيه الزيت مفعلان"}, {"code": "M-56T", "name": "Shared Generator Tank (M-5 Perkins & M-6 Volvo)", "category": "FLEET", "group": "Generator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "سجّل هنا كل المازوت المعبأ لخزان المولدين المشترك. سجّل ساعات والزيت لكل مولد ببطاقته (M-5 و M-6)."}, {"code": "M-5", "name": "Generator 350 kVA Perkins (Shared Tank)", "category": "FLEET", "group": "Generator", "status": "Active", "fuel": "Shared Tank (M-56T)", "trackM": false, "trackE": true, "trackP": false, "inPetrol": false, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12836, "quota": null, "greasePoints": "", "notes": "المازوت يسجل تحت M-56T — هذه البطاقة للساعات والزيت فقط"}, {"code": "M-6", "name": "Generator Volvo (300/350 kVA - Check Plate)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Shared Tank (M-56T)", "trackM": false, "trackE": true, "trackP": false, "inPetrol": false, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 4277, "quota": null, "greasePoints": "", "notes": "المازوت يسجل تحت M-56T — هذه البطاقة للساعات والزيت فقط"}, {"code": "M-7", "name": "Generator 250 kVA Perkins (White)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1520.41, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1481, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-8", "name": "Generator 30 kVA (Office Kafroman)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 2327914, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 23257, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-9", "name": "Generator - مولد ترابة", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-1", "name": "Air Compressor (1) رمادية", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 2016.5, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1650, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-2", "name": "Air Compressor (2) أزرق", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3626, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-3", "name": "Air Compressor (3) - Atlas Copco", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 3799, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-4", "name": "Grease Compressor - كمبراسير شحم PU-7", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-6", "name": "Grease Compressor - كمبراسير شحم", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-9", "name": "Air Compressor AC-9 (Specs TBD)", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CM-1", "name": "Asphalt Cutter 1", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CM-2", "name": "Asphalt Cutter 2", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "PC-1", "name": "Plate Compactor 1 (Green)", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "PC-2", "name": "Plate Compactor 2 (Yellow)", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "BP-1", "name": "Batch Plant 1 - Euromecc FAST2500 BELT", "category": "FLEET", "group": "Batch Plant / Silo", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "رولمانات القشاط, الخلاط, السكرو, الدرم", "notes": ""}, {"code": "BP-2", "name": "Batch Plant 2 - Piccini", "category": "FLEET", "group": "Batch Plant / Silo", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "رولمانات القشاط, الخلاط, السكرو", "notes": ""}, {"code": "TL-2", "name": "Tower Light", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 166883.74, "startE": null, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "EL-1", "name": "Excalibur Liner Petrol Engine 50L Tank", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "MM-1", "name": "Asphalt Sprayer/Paver - براشة زفت", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 8007.1, "startP": null, "oilInterval": 200, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "BD-1", "name": "Bordure / Curb Machine", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CV-1", "name": "Concrete Vibrator", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "SUP-01", "name": "Tlais - ابو لينا", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "SUP-02", "name": "Tlais - صدام", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "SUP-03", "name": "Tlais - علي طليس", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "OWN-01", "name": "Jeep Cherokee (Owner Car)", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مسحوبات شخصية / المالك"}, {"code": "OWN-02", "name": "Jeep - خاص ML (Verify vs OWN-01)", "category": "OWN", "group": "Owner", "status": "To Revise", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مسحوبات شخصية — راجع إذا مكرر مع OWN-01"}, {"code": "OWN-03", "name": "Villa Heating - شوفاج ڤيلا", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تدفئة الفيلا - بدون عداد"}, {"code": "OWN-04", "name": "Heating Diesel - مازوت تدفئة", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مازوت تدفئة - بدون عداد"}, {"code": "OWN-05", "name": "Wood Saw - جازور حطب (Marwan Hassan)", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "منشار حطب"}, {"code": "GEN-01", "name": "Garage / Workshop Diesel - كاراج", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-02", "name": "Garage / Workshop Gasoline - كاراج بنزين", "category": "GEN", "group": "General", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-03", "name": "Washing Diesel - غسيل", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-04", "name": "Municipality - بلدية", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-05", "name": "Club - نادي أبو حسين فرحات", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-06", "name": "Paint Spraying - محمود بندر (استعمال للرش بويا)", "category": "GEN", "group": "General", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "EMP-01", "name": "حسن حلال", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 15, "greasePoints": "", "notes": "دراجة"}, {"code": "EMP-02", "name": "يوسف سلامة", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 20, "greasePoints": "", "notes": "سيارة"}, {"code": "EMP-03", "name": "هادي الخالد", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 40, "greasePoints": "", "notes": "سيارة"}, {"code": "EMP-04", "name": "حسين الظريف", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 40, "greasePoints": "", "notes": "سيارة (أبو علي x)"}, {"code": "EMP-05", "name": "أحمد فرحات", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 20, "greasePoints": "", "notes": "سيارة"}, {"code": "EMP-06", "name": "أبو علي فرس", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 15, "greasePoints": "", "notes": "دراجة"}, {"code": "EMP-07", "name": "رشيد علي", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 20, "greasePoints": "", "notes": "سيارة"}, {"code": "EMP-08", "name": "مروان الحسن", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 15, "greasePoints": "", "notes": "دراجة (مروان سويدي)"}, {"code": "EMP-09", "name": "محمد حجازي", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 10, "greasePoints": "", "notes": "دراجة"}, {"code": "EMP-10", "name": "جعفر دياب", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 50, "greasePoints": "", "notes": "سيارة"}, {"code": "EMP-11", "name": "طالب العابد", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 20, "greasePoints": "", "notes": "سيارة (معدّل من 40)"}, {"code": "EMP-12", "name": "علي بصل", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 20, "greasePoints": "", "notes": "سيارة (معدّل من 40)"}, {"code": "EMP-13", "name": "محمد موسى", "category": "EMP", "group": "Employee Quota", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": 15, "greasePoints": "", "notes": "دراجة (أبو علي موسى)"}], "tanks": {"mainDiesel": 6450.5, "pickupDiesel": 200, "gasoline": 3011, "dieselPumpMeter": 547122, "gasolinePumpMeter": 175814.9, "cumDiffDiesel": 0, "cumDiffGasoline": 0}, "logs": [{"id": "1798736657189_w3rb", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "PU-2", "eqName": "Pickup Toyota Toyoace Van", "source": "MAIN", "qty": 25, "oilMode": null, "oilType": "", "afterKm": null, "afterE": null, "afterP": null, "broken": true, "notes": ""}, {"id": "1798736700160_z6y7", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "C-6", "eqName": "Rapid Renault Kangoo", "source": "MAIN", "qty": 30, "oilMode": null, "oilType": "", "afterKm": 224364, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798736737616_7070", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "C-3", "eqName": "Rapid Renault Kangoo", "source": "MAIN", "qty": 40, "oilMode": null, "oilType": "", "afterKm": 297975, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798736780082_q3lu", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "C-4", "eqName": "Rapid Dacia Dokker Van 1.6", "source": "MAIN", "qty": 42, "oilMode": null, "oilType": "", "afterKm": 301743, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798736802908_83cb", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "C-7", "eqName": "Rapid Renault Kangoo", "source": "MAIN", "qty": 40, "oilMode": null, "oilType": "", "afterKm": 118749, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798736850209_3m7z", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "PU-1", "eqName": "Pickup Nissan", "source": "MAIN", "qty": 54, "oilMode": null, "oilType": "", "afterKm": 431331, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798736923987_qmhl", "date": "2026-12-31", "cat": "Gasoline", "eqCode": "OWN-01", "eqName": "Jeep Cherokee (Owner Car)", "source": "MAIN", "qty": 77, "oilMode": null, "oilType": "", "afterKm": null, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738166449_hu73", "date": "2026-12-31", "cat": "Diesel", "eqCode": "B-4", "eqName": "Skid Steer Loader CAT 226B", "source": "MAIN", "qty": 23, "oilMode": null, "oilType": "", "afterKm": null, "afterE": 5190.6, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738248975_xbfc", "date": "2026-12-31", "cat": "Diesel", "eqCode": "M-8", "eqName": "Generator 30 kVA (Office Kafroman)", "source": "MAIN", "qty": 34, "oilMode": null, "oilType": "", "afterKm": null, "afterE": 23310.01, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738278626_oyt2", "date": "2026-12-31", "cat": "Diesel", "eqCode": "T-2", "eqName": "Water Tractor MF 575", "source": "MAIN", "qty": 5, "oilMode": null, "oilType": "", "afterKm": null, "afterE": 73938, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738390010_bjn0", "date": "2026-12-31", "cat": "Diesel", "eqCode": "P-2", "eqName": "Concrete Pump Mercedes Actros", "source": "MAIN", "qty": 135.5, "oilMode": null, "oilType": "", "afterKm": 561519.7, "afterE": 14782, "afterP": 24266, "broken": true, "notes": ""}, {"id": "1798738453398_lz1o", "date": "2026-12-31", "cat": "Diesel", "eqCode": "SH-4", "eqName": "Shovel CAT IT24F", "source": "MAIN", "qty": 34, "oilMode": null, "oilType": "", "afterKm": null, "afterE": 20065, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738599567_9toy", "date": "2026-12-31", "cat": "Diesel", "eqCode": "P-4", "eqName": "Concrete Pump MAN 4148", "source": "MAIN", "qty": 120, "oilMode": null, "oilType": "", "afterKm": 208478.8, "afterE": 331621, "afterP": 44761, "broken": false, "notes": ""}, {"id": "1798738654396_ouq6", "date": "2026-12-31", "cat": "Diesel", "eqCode": "PU-5", "eqName": "Pickup Mercedes Atego", "source": "MAIN", "qty": 67, "oilMode": null, "oilType": "", "afterKm": 740312.1, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738776155_20k0", "date": "2026-12-31", "cat": "Diesel", "eqCode": "S-4", "eqName": "Sixwheel Renault Truck K500", "source": "MAIN", "qty": 208, "oilMode": null, "oilType": "", "afterKm": 144407.6, "afterE": 53229, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738850084_kdck", "date": "2026-12-31", "cat": "Diesel", "eqCode": "S-1", "eqName": "Sixwheel Mercedes Actros", "source": "MAIN", "qty": 160, "oilMode": null, "oilType": "", "afterKm": 350855.3, "afterE": null, "afterP": null, "broken": false, "notes": ""}, {"id": "1798738956783_x8ja", "date": "2026-12-31", "cat": "Diesel", "eqCode": "P-3", "eqName": "Concrete Pump Mercedes Actros", "source": "MAIN", "qty": 105, "oilMode": null, "oilType": "", "afterKm": 160142.9, "afterE": 5, "afterP": 40626, "broken": false, "notes": ""}, {"id": "1798739052179_l3x7", "date": "2026-12-31", "cat": "Diesel", "eqCode": "P-1", "eqName": "Concrete Pump Mercedes LB 2421", "source": "MAIN", "qty": 23, "oilMode": null, "oilType": "", "afterKm": null, "afterE": 3, "afterP": null, "broken": false, "notes": ""}], "receipts": [], "meterChecks": []};
 
-const INITIAL_EQUIPMENT = [{"code": "E-2", "name": "Excavator CAT 336 DL", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 13862.3, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 13731.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-7", "name": "Mini Excavator CAT 305ECR", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 6927.6, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 6821.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-10", "name": "Mini Excavator Volvo EC55B", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 3413.0, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3300.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-14", "name": "Excavator CAT 320", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 2411.1, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 2333.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-15", "name": "Excavator CAT 325", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 12782.0, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12532.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "E-16", "name": "Excavator CAT M318D", "category": "FLEET", "group": "Excavator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1700.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "SH-1", "name": "Track Loader CAT 963C", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 13684.4, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-3", "name": "Track Loader CAT 973C", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 13658.0, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-4", "name": "Shovel CAT IT24F", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 20060.1, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 19873.0, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "SH-5", "name": "Shovel CAT 950H", "category": "FLEET", "group": "Loader / Shovel", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 17031.7, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 16853.0, "quota": null, "greasePoints": "بنزات البوكت, مفصل الوسط, التربيعة وعمود النقل, أكس الخلفي", "notes": ""}, {"code": "BH-2", "name": "Backhoe Loader CAT 428F2", "category": "FLEET", "group": "Backhoe / Grader", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات البوكت, بنزات البوم, بنزات الدراع, السيلندرات, حلقة الدوران (السونج)", "notes": ""}, {"code": "G-1", "name": "Grader CAT 140H", "category": "FLEET", "group": "Backhoe / Grader", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "بنزات السكين, مفصل الوسط, أكس الأمامي, عمود النقل", "notes": ""}, {"code": "B-2", "name": "Skid Steer Loader Bobcat 650S", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 9868.8, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10045.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "B-3", "name": "Skid Steer Loader CAT 216B", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 5000.3, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 4894.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "B-4", "name": "Skid Steer Loader CAT 226B", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 5169.0, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 5101.0, "quota": null, "greasePoints": "بنزات البوكت, بنزات الدراع, السيلندرات", "notes": ""}, {"code": "TH-1", "name": "Telehandler JCB 535-125", "category": "FLEET", "group": "Skid Steer / Tele", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 5143.0, "quota": null, "greasePoints": "بنزات البوم, سلاسل الرفع, أكسات الدركسيون", "notes": ""}, {"code": "R-3", "name": "Combi Roller Dynapac CC1300C", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 158.0, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 158.0, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "R-4", "name": "Roller Double Drum CAT CB34", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 205624.0, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 20491.0, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "R-5", "name": "Roller Single Drum Dynapac CA250D", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1071.0, "quota": null, "greasePoints": "مفصل الوسط, الدرم, الرولمانات", "notes": ""}, {"code": "F-1", "name": "Paver Dynapac F121-6W", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "سلاسل السحب, الكونفيور, البريمة (Auger), رولمانات", "notes": ""}, {"code": "F-2", "name": "Paver Volvo ABG Titan", "category": "FLEET", "group": "Roller / Paver", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "سلاسل السحب, الكونفيور, البريمة (Auger), رولمانات", "notes": ""}, {"code": "TM-1", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 120695.4, "startE": 11051.0, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10812.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-2", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1422186.0, "startE": 24149.0, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 24074.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-3", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 28460.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-4", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 141910.5, "startE": 12144.0, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 11790.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-5", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 133853.2, "startE": 11106.0, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12194.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-6", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 10800.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-7", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 22593.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-8", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 21674.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "TM-9", "name": "Truck Mixer Mercedes Actros", "category": "FLEET", "group": "Truck Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 566605.2, "startE": 34892.0, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 34721.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "P-1", "name": "Concrete Pump Mercedes LB 2421", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 253580.3, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-2", "name": "Concrete Pump Mercedes Actros", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 560932.6, "startE": 14768.0, "startP": 24256.0, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 14695.0, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-3", "name": "Concrete Pump Mercedes Actros", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 160079.2, "startE": null, "startP": 40626.0, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-4", "name": "Concrete Pump MAN 4148", "category": "FLEET", "group": "Concrete Pump", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": 208421.3, "startE": 331281.0, "startP": 44745.0, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3180.0, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": ""}, {"code": "P-5", "name": "Concrete Pump Mercedes Arocs (Putzmeister, 2023)", "category": "FLEET", "group": "Concrete Pump", "status": "Standby / New", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": true, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 400.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون, بنزات البوم, الهوبر, الأرجل, السيلندرات", "notes": "جديدة / احتياط - عدادات البداية 0 عند التشغيل"}, {"code": "BM-1", "name": "Beton Mixer", "category": "FLEET", "group": "Beton Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "BM-2", "name": "Beton Mixer Fiori DB250S", "category": "FLEET", "group": "Beton Mixer", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, بكرات الدرم, المزراب", "notes": ""}, {"code": "T-1", "name": "Water Tractor MF 275", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 75012.0, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, بنزات الهيدروليك, عمود النقل", "notes": ""}, {"code": "T-1P", "name": "Water Pump Engine (WP-1) - T-1 Tank", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "محرك بنزين لمضخة مياه صهريج T-1"}, {"code": "T-2", "name": "Water Tractor MF 575", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 73928.0, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, بنزات الهيدروليك, عمود النقل", "notes": ""}, {"code": "T-2P", "name": "Water Pump Engine (WP-2) - T-2 Tank", "category": "FLEET", "group": "Water Tractor / Pump", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "محرك بنزين لمضخة مياه صهريج T-2"}, {"code": "L-1", "name": "Lowbed Mercedes 2632-LB", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 7500.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "L-2", "name": "Lowbed Mercedes 3345-MP4", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 36586.0, "startE": 16281.1, "startP": null, "oilInterval": 7500.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 16033.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-1", "name": "Sixwheel Mercedes Actros", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 350506.2, "startE": null, "startP": null, "oilInterval": 7500.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 347097.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-3", "name": "Sixwheel Mercedes Arocs", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 414452.0, "startE": 17035.18, "startP": null, "oilInterval": 7500.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 410319.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "S-4", "name": "Sixwheel Renault Truck K500", "category": "FLEET", "group": "Lowbed / Sixwheel", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 144164.2, "startE": 53158.0, "startP": null, "oilInterval": 10000.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 133842.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-1", "name": "Pickup Nissan", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 431007.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 430020.0, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-2", "name": "Pickup Toyota Toyoace Van", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-3", "name": "Pickup Mitsubishi L200", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 134543.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 134472.0, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "PU-4", "name": "Pickup Mitsubishi Canter", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 192704.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 192294.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-5", "name": "Pickup Mercedes Atego", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 740128.4, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 738396.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "PU-7", "name": "Pickup Mitsubishi Canter Fuso", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 80123.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 76232.0, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": "المركبة التي تحمل خزان المازوت المحمول (خزان البيك أب للتحويل)"}, {"code": "PU-8", "name": "Pickup Nissan Frontier Crew", "category": "FLEET", "group": "Pickup", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 288632.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 285373.0, "quota": null, "greasePoints": "أكس الأمامي, التربيعة وعمود النقل", "notes": ""}, {"code": "C-1", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 186889.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 183771.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-2", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 354775.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 354775.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-3", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 297672.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 297484.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-4", "name": "Rapid Dacia Dokker Van 1.6", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 301545.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 300000.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-5", "name": "Car Renault Sandero 1.6", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 220885.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 219980.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-6", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 224060.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 223113.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-7", "name": "Rapid Renault Kangoo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 118239.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 113817.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "C-8", "name": "Opel Combo", "category": "FLEET", "group": "Car / Van", "status": "Active", "fuel": "Gasoline", "trackM": true, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 199315.0, "startE": null, "startP": null, "oilInterval": 5000.0, "oilUnit": "M", "oilType": "", "oilQty": null, "lastOilMeter": 195020.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CB-1", "name": "Cement Bulker", "category": "FLEET", "group": "Bulker / Welding", "status": "Active", "fuel": "Diesel", "trackM": true, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "أكس الدركسيون الأمامي, التربيعة وعمود النقل, السست والأكسات", "notes": ""}, {"code": "M-1", "name": "Welding Motor", "category": "FLEET", "group": "Bulker / Welding", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 4999.0, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-2", "name": "Generator 15 kVA", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 18310.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-3", "name": "Generator 30 kVA Perkins (مجبل)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 22603.6, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": 22560.0, "quota": null, "greasePoints": "", "notes": "راجع إذا عليه عداد ساعات"}, {"code": "M-4", "name": "Generator 30 kVA Perkins (Villa)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1877.7, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1501.0, "quota": null, "greasePoints": "", "notes": "مولد الفيلا - العداد وتنبيه الزيت مفعلان"}, {"code": "M-56T", "name": "Shared Generator Tank (M-5 Perkins & M-6 Volvo)", "category": "FLEET", "group": "Generator", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "سجّل هنا كل المازوت المعبأ لخزان المولدين المشترك. سجّل ساعات والزيت لكل مولد ببطاقته (M-5 و M-6)."}, {"code": "M-5", "name": "Generator 350 kVA Perkins (Shared Tank)", "category": "FLEET", "group": "Generator", "status": "Active", "fuel": "Shared Tank (M-56T)", "trackM": false, "trackE": true, "trackP": false, "inPetrol": false, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 12836.0, "quota": null, "greasePoints": "", "notes": "المازوت يسجل تحت M-56T — هذه البطاقة للساعات والزيت فقط"}, {"code": "M-6", "name": "Generator Volvo (300/350 kVA - Check Plate)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Shared Tank (M-56T)", "trackM": false, "trackE": true, "trackP": false, "inPetrol": false, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 4277.0, "quota": null, "greasePoints": "", "notes": "المازوت يسجل تحت M-56T — هذه البطاقة للساعات والزيت فقط"}, {"code": "M-7", "name": "Generator 250 kVA Perkins (White)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 1520.41, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1481.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-8", "name": "Generator 30 kVA (Office Kafroman)", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 2327914.0, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 23257.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "M-9", "name": "Generator - مولد ترابة", "category": "FLEET", "group": "Generator", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-1", "name": "Air Compressor (1) رمادية", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 2016.5, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 1650.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-2", "name": "Air Compressor (2) أزرق", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": 3626.0, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-3", "name": "Air Compressor (3) - Atlas Copco", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 3799.0, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-4", "name": "Grease Compressor - كمبراسير شحم PU-7", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-6", "name": "Grease Compressor - كمبراسير شحم", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "AC-9", "name": "Air Compressor AC-9 (Specs TBD)", "category": "FLEET", "group": "Compressor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CM-1", "name": "Asphalt Cutter 1", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CM-2", "name": "Asphalt Cutter 2", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "PC-1", "name": "Plate Compactor 1 (Green)", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "PC-2", "name": "Plate Compactor 2 (Yellow)", "category": "FLEET", "group": "Cutter / Compactor", "status": "To Revise", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "BP-1", "name": "Batch Plant 1 - Euromecc FAST2500 BELT", "category": "FLEET", "group": "Batch Plant / Silo", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "رولمانات القشاط, الخلاط, السكرو, الدرم", "notes": ""}, {"code": "BP-2", "name": "Batch Plant 2 - Piccini", "category": "FLEET", "group": "Batch Plant / Silo", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "رولمانات القشاط, الخلاط, السكرو", "notes": ""}, {"code": "TL-2", "name": "Tower Light", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": 166883.74, "startE": null, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "EL-1", "name": "Excalibur Liner Petrol Engine 50L Tank", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "MM-1", "name": "Asphalt Sprayer/Paver - براشة زفت", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": true, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": 8007.1, "startP": null, "oilInterval": 200.0, "oilUnit": "E", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "BD-1", "name": "Bordure / Curb Machine", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "CV-1", "name": "Concrete Vibrator", "category": "FLEET", "group": "Small Machine", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": true, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "SUP-01", "name": "Tlais - ابو لينا", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "SUP-02", "name": "Tlais - صدام", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "SUP-03", "name": "Tlais - علي طليس", "category": "SUP", "group": "Supplier", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تحميل على حساب المورد (401)"}, {"code": "OWN-01", "name": "Jeep Cherokee (Owner Car)", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مسحوبات شخصية / المالك"}, {"code": "OWN-02", "name": "Jeep - خاص ML (Verify vs OWN-01)", "category": "OWN", "group": "Owner", "status": "To Revise", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مسحوبات شخصية — راجع إذا مكرر مع OWN-01"}, {"code": "OWN-03", "name": "Villa Heating - شوفاج ڤيلا", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "تدفئة الفيلا - بدون عداد"}, {"code": "OWN-04", "name": "Heating Diesel - مازوت تدفئة", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "مازوت تدفئة - بدون عداد"}, {"code": "OWN-05", "name": "Wood Saw - جازور حطب (Marwan Hassan)", "category": "OWN", "group": "Owner", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": "منشار حطب"}, {"code": "GEN-01", "name": "Garage / Workshop Diesel - كاراج", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-02", "name": "Garage / Workshop Gasoline - كاراج بنزين", "category": "GEN", "group": "General", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-03", "name": "Washing Diesel - غسيل", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-04", "name": "Municipality - بلدية", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-05", "name": "Club - نادي أبو حسين فرحات", "category": "GEN", "group": "General", "status": "Active", "fuel": "Diesel", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}, {"code": "GEN-06", "name": "Paint Spraying - محمود بندر (استعمال للرش بويا)", "category": "GEN", "group": "General", "status": "Active", "fuel": "Gasoline", "trackM": false, "trackE": false, "trackP": false, "inPetrol": true, "inGreaseOil": false, "startKm": null, "startE": null, "startP": null, "oilInterval": null, "oilUnit": "", "oilType": "", "oilQty": null, "lastOilMeter": null, "quota": null, "greasePoints": "", "notes": ""}];
-
-function defaultState() {
-  return {
-    version: 'v_9_3',
-    equipment: JSON.parse(JSON.stringify(INITIAL_EQUIPMENT)),
-    tanks: JSON.parse(JSON.stringify(INITIAL_TANKS)),
-    logs: [],
-    receipts: [],
-    meterChecks: []
-  };
-}
-
+function defaultState() { return JSON.parse(JSON.stringify(INITIAL_STATE)); }
 let state = loadState();
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
-    const parsed = JSON.parse(raw);
-    if (!parsed.equipment || !parsed.equipment.length) return defaultState();
-    return parsed;
-  } catch (e) {
-    return defaultState();
-  }
+    const p = JSON.parse(raw);
+    if (!p.equipment || !p.equipment.length) return defaultState();
+    p.receipts = p.receipts || [];
+    p.meterChecks = p.meterChecks || [];
+    return p;
+  } catch { return defaultState(); }
 }
 
 function saveState() {
@@ -395,20 +324,17 @@ function saveState() {
 
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(window._t);
-  window._t = setTimeout(() => el.style.display = 'none', 2600);
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(window._t); window._t = setTimeout(() => el.style.display = 'none', 2600);
 }
 
 function updateHeaderCount() {
-  document.getElementById('dbCount').textContent = state.equipment.length + ' معدة | ' + state.logs.length + ' حركة';
+  document.getElementById('dbCount').textContent = state.equipment.length + ' بند | ' + state.logs.length + ' حركة';
 }
 
 function togglePin() {
   if (adminUnlocked) { adminUnlocked = false; toast('تم قفل وضع الإدارة'); return; }
-  const pin = prompt('أدخل رمز الإدارة (PIN):');
-  if (pin === ADMIN_PIN) { adminUnlocked = true; toast('تم فتح وضع الإدارة'); }
+  if (prompt('أدخل رمز الإدارة (PIN):') === ADMIN_PIN) { adminUnlocked = true; toast('تم فتح وضع الإدارة'); }
   else toast('رمز غير صحيح');
 }
 
@@ -419,7 +345,7 @@ function switchTab(name) {
   });
   if (name === 'stock') renderStock();
   if (name === 'fleet') renderFleet();
-  if (name === 'reports') buildReportText();
+  if (name === 'reports') { buildReportText(); renderAllLogs(); }
 }
 
 function setCat(cat) {
@@ -440,7 +366,7 @@ function filterEqList() {
     if (currentCat === 'Gasoline' && eq.fuel !== 'Gasoline' && eq.category === 'FLEET') return false;
     if (currentCat === 'Grease' && !eq.inGreaseOil) return false;
     if (!q) return true;
-    return (eq.code + ' ' + eq.name + ' ' + eq.group).toLowerCase().includes(q);
+    return (eq.code + ' ' + eq.name + ' ' + (eq.group||'') + ' ' + (eq.notes||'')).toLowerCase().includes(q);
   });
   sel.innerHTML = list.map(eq => `<option value="${eq.code}">${eq.code} — ${eq.name} (${eq.fuel})</option>`).join('');
   if (list.some(e => e.code === prevVal)) sel.value = prevVal;
@@ -451,8 +377,7 @@ function getLatestMeters(code) {
   const eq = state.equipment.find(e => e.code === code);
   if (!eq) return { km: null, e: null, p: null };
   let km = eq.startKm, e = eq.startE, p = eq.startP;
-  const eqLogs = state.logs.filter(l => l.eqCode === code);
-  for (const l of eqLogs) {
+  for (const l of state.logs.filter(x => x.eqCode === code)) {
     if (l.afterKm != null && (km == null || l.afterKm > km)) km = l.afterKm;
     if (l.afterE != null && (e == null || l.afterE > e)) e = l.afterE;
     if (l.afterP != null && (p == null || l.afterP > p)) p = l.afterP;
@@ -461,132 +386,131 @@ function getLatestMeters(code) {
 }
 
 function onEqChange() {
-  const code = document.getElementById('eqSelect').value;
-  const eq = state.equipment.find(e => e.code === code);
-  const meta = document.getElementById('eqMeta');
-  if (!eq) { meta.textContent = ''; return; }
-  const cur = getLatestMeters(code);
+  const eq = state.equipment.find(e => e.code === document.getElementById('eqSelect').value);
+  if (!eq) return;
+  const cur = getLatestMeters(eq.code);
   document.getElementById('mBox').classList.toggle('hidden', !eq.trackM);
   document.getElementById('eBox').classList.toggle('hidden', !eq.trackE);
   document.getElementById('pBox').classList.toggle('hidden', !eq.trackP);
   document.getElementById('prevKm').textContent = cur.km ?? '-';
   document.getElementById('prevE').textContent = cur.e ?? '-';
   document.getElementById('prevP').textContent = cur.p ?? '-';
-  meta.textContent = `الفئة: ${eq.category} | المجموعة: ${eq.group} | غيار الزيت: ${eq.oilInterval ? eq.oilInterval + ' (' + eq.oilUnit + ')' : 'غير محدّد'}`;
-  if (eq.oilType) document.getElementById('oilType').value = eq.oilType;
+  const qInfo = eq.quota ? ` | حصة شهرية: ${eq.quota} L` : '';
+  document.getElementById('eqMeta').textContent = `الفئة: ${eq.category} | المجموعة: ${eq.group||'-'}${qInfo}`;
 }
 
-function numOrNull(id) {
-  const v = document.getElementById(id).value;
-  if (v === '' || v == null) return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
+function numOrNull(id) { const v = document.getElementById(id).value; return v === '' ? null : Number(v); }
+
+function applyLogToTanks(l, sign) {
+  if (l.cat === 'Diesel') {
+    if (l.source === 'MAIN') state.tanks.mainDiesel += sign * (l.qty || 0);
+    else if (l.source === 'PICKUP') state.tanks.pickupDiesel += sign * (l.qty || 0);
+  } else if (l.cat === 'Gasoline') {
+    state.tanks.gasoline += sign * (l.qty || 0);
+  } else if (l.cat === 'TRANSFER') {
+    state.tanks.mainDiesel -= sign * (l.qty || 0);
+    state.tanks.pickupDiesel += sign * (l.qty || 0);
+  }
 }
 
 function saveLog() {
   const d = document.getElementById('logDate').value;
-  const code = document.getElementById('eqSelect').value;
-  const eq = state.equipment.find(e => e.code === code);
-  if (!d || !eq) return toast('اختر التاريخ والمعدة');
-
-  let qty = 0;
-  let source = 'MAIN';
+  const eq = state.equipment.find(e => e.code === document.getElementById('eqSelect').value);
+  if (!d || !eq) return toast('اختر التاريخ والبند');
+  let qty = 0, source = 'MAIN';
   if (currentCat !== 'Grease') {
     qty = numOrNull('logQty');
     if (qty == null || qty <= 0) return toast('أدخل كمية صحيحة');
-    if (currentCat === 'Diesel') {
-      source = document.getElementById('dieselSource').value;
-      if (qty > 950) return toast('مرفوض: الكمية تتجاوز الحد الأقصى 950 ليتر');
-      if (qty > 600 && !confirm('الكمية كبيرة (' + qty + ' L). هل أنت متأكد؟')) return;
-    }
-    if (currentCat === 'Gasoline' && qty > 150 && !confirm('كمية بنزين كبيرة (' + qty + ' L). متأكد؟')) return;
-    if (currentCat === 'Oil' && qty > 60 && !confirm('كمية زيت كبيرة (' + qty + ' L). متأكد؟')) return;
+    if (currentCat === 'Diesel') source = document.getElementById('dieselSource').value;
   }
-
-  const cur = getLatestMeters(code);
+  const cur = getLatestMeters(eq.code);
   const afterKm = eq.trackM ? numOrNull('afterKm') : null;
   const afterE = eq.trackE ? numOrNull('afterE') : null;
   const afterP = eq.trackP ? numOrNull('afterP') : null;
   const broken = document.getElementById('brokenMeter').checked;
-
   if (!broken) {
-    if (afterKm != null && cur.km != null && afterKm < cur.km) return toast('عداد الكيلومتر أقل من السابق (' + cur.km + ')');
-    if (afterE != null && cur.e != null && afterE < cur.e) return toast('ساعات المحرك أقل من السابقة (' + cur.e + ')');
-    if (afterP != null && cur.p != null && afterP < cur.p) return toast('ساعات المضخة أقل من السابقة (' + cur.p + ')');
-    if (afterE != null && cur.e != null && (afterE - cur.e) > 250 && !confirm('قفزة كبيرة بساعات المحرك (+' + (afterE - cur.e).toFixed(1) + '). متأكد؟')) return;
-    if (afterKm != null && cur.km != null && (afterKm - cur.km) > 3000 && !confirm('قفزة كبيرة بالكيلومتر (+' + (afterKm - cur.km).toFixed(1) + '). متأكد؟')) return;
+    if (afterKm != null && cur.km != null && afterKm < cur.km) return toast('كم أقل من السابق');
+    if (afterE != null && cur.e != null && afterE < cur.e) return toast('ساعات المحرك أقل من السابقة');
+    if (afterP != null && cur.p != null && afterP < cur.p) return toast('ساعات المضخة أقل من السابقة');
   }
-
   const entry = {
     id: Date.now() + '_' + Math.random().toString(36).slice(2,6),
-    date: d, cat: currentCat, eqCode: code, eqName: eq.name,
-    source, qty,
+    date: d, cat: currentCat, eqCode: eq.code, eqName: eq.name, source, qty,
     oilMode: currentCat === 'Oil' ? document.getElementById('oilMode').value : null,
     oilType: currentCat === 'Oil' ? document.getElementById('oilType').value.trim() : '',
-    afterKm, afterE, afterP, broken,
-    notes: document.getElementById('logNotes').value.trim()
+    afterKm, afterE, afterP, broken, notes: document.getElementById('logNotes').value.trim()
   };
-
-  if (currentCat === 'Diesel') {
-    if (source === 'MAIN') state.tanks.mainDiesel -= qty;
-    else if (source === 'PICKUP') state.tanks.pickupDiesel -= qty;
-  } else if (currentCat === 'Gasoline') {
-    state.tanks.gasoline -= qty;
-  } else if (currentCat === 'Oil' && entry.oilMode === 'CHANGE') {
-    const refMeter = eq.oilUnit === 'M' ? afterKm : (eq.oilUnit === 'P' ? afterP : afterE);
-    if (refMeter != null) eq.lastOilMeter = refMeter;
+  applyLogToTanks(entry, -1);
+  if (currentCat === 'Oil' && entry.oilMode === 'CHANGE') {
+    const ref = eq.oilUnit === 'M' ? afterKm : (eq.oilUnit === 'P' ? afterP : afterE);
+    if (ref != null) eq.lastOilMeter = ref;
   }
-
   state.logs.push(entry);
-  saveState();
-  clearLogForm();
-  renderTodayLogs();
-  onEqChange();
-  toast('تم حفظ الحركة');
+  saveState(); clearLogForm(); renderTodayLogs(); onEqChange(); toast('تم حفظ الحركة');
 }
 
 function quickTransferPickup() {
   const amt = Number(prompt('كم ليتر تحويل من الخزان الرئيسي إلى البيك أب (PU-7)؟'));
   if (!amt || amt <= 0) return;
-  state.tanks.mainDiesel -= amt;
-  state.tanks.pickupDiesel += amt;
-  state.logs.push({
-    id: Date.now() + '_tr', date: document.getElementById('logDate').value,
-    cat: 'TRANSFER', eqCode: 'PU-7', eqName: 'تحويل للبيك أب', source: 'MAIN->PICKUP',
-    qty: amt, notes: 'تحويل داخلي'
-  });
-  saveState();
-  toast('تم تحويل ' + amt + ' L للبيك أب');
+  const tr = { id: Date.now() + '_tr', date: document.getElementById('logDate').value, cat: 'TRANSFER', eqCode: 'PU-7', eqName: 'تحويل للبيك أب', source: 'MAIN->PICKUP', qty: amt, notes: 'تحويل داخلي' };
+  applyLogToTanks(tr, -1);
+  state.logs.push(tr);
+  saveState(); toast('تم تحويل ' + amt + ' L للبيك أب');
 }
 
 function clearLogForm() {
-  document.getElementById('logQty').value = '';
-  document.getElementById('afterKm').value = '';
-  document.getElementById('afterE').value = '';
-  document.getElementById('afterP').value = '';
-  document.getElementById('logNotes').value = '';
+  ['logQty','afterKm','afterE','afterP','logNotes'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('brokenMeter').checked = false;
+}
+
+function openEditLog(id) {
+  const l = state.logs.find(x => x.id === id);
+  if (!l) return;
+  document.getElementById('modalTitle').textContent = 'تعديل حركة — ' + l.eqCode;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="grid-2">
+      <div><label>التاريخ</label><input type="date" id="edDate" value="${l.date}" /></div>
+      <div><label>النوع</label><select id="edCat"><option ${l.cat==='Diesel'?'selected':''}>Diesel</option><option ${l.cat==='Gasoline'?'selected':''}>Gasoline</option><option ${l.cat==='Oil'?'selected':''}>Oil</option><option ${l.cat==='Grease'?'selected':''}>Grease</option><option ${l.cat==='TRANSFER'?'selected':''}>TRANSFER</option></select></div>
+      <div><label>المصدر</label><select id="edSrc"><option value="MAIN" ${l.source==='MAIN'?'selected':''}>MAIN</option><option value="PICKUP" ${l.source==='PICKUP'?'selected':''}>PICKUP</option><option value="EXTERNAL" ${l.source==='EXTERNAL'?'selected':''}>EXTERNAL</option><option value="MAIN->PICKUP" ${l.source==='MAIN->PICKUP'?'selected':''}>MAIN->PICKUP</option></select></div>
+      <div><label>الكمية (L)</label><input type="number" step="0.1" id="edQty" value="${l.qty??0}" /></div>
+      <div><label>After km</label><input type="number" step="0.1" id="edKm" value="${l.afterKm??''}" /></div>
+      <div><label>After E</label><input type="number" step="0.1" id="edE" value="${l.afterE??''}" /></div>
+      <div><label>After P</label><input type="number" step="0.1" id="edP" value="${l.afterP??''}" /></div>
+      <div><label>ملاحظات</label><input type="text" id="edNotes" value="${(l.notes||'').replace(/"/g,'&quot;')}" /></div>
+    </div>
+    <button class="btn btn-green" style="margin-top:12px;width:100%;" onclick="saveEditedLog('${l.id}')">💾 حفظ التعديل وإعادة احتساب الخزانات</button>
+  `;
+  document.getElementById('modalBg').classList.remove('hidden');
+}
+
+function saveEditedLog(id) {
+  const l = state.logs.find(x => x.id === id);
+  if (!l) return;
+  applyLogToTanks(l, +1);
+  l.date = document.getElementById('edDate').value;
+  l.cat = document.getElementById('edCat').value;
+  l.source = document.getElementById('edSrc').value;
+  l.qty = Number(document.getElementById('edQty').value) || 0;
+  const pNum = v => v === '' ? null : Number(v);
+  l.afterKm = pNum(document.getElementById('edKm').value);
+  l.afterE = pNum(document.getElementById('edE').value);
+  l.afterP = pNum(document.getElementById('edP').value);
+  l.notes = document.getElementById('edNotes').value.trim();
+  applyLogToTanks(l, -1);
+  saveState(); closeModal(); renderTodayLogs(); renderAllLogs(); onEqChange(); toast('تم تحديث الحركة');
 }
 
 function deleteLog(id) {
   if (!adminUnlocked) return toast('افتح وضع الإدارة (PIN) أولاً للحذف');
-  const idx = state.logs.findIndex(l => l.id === id);
+  const idx = state.logs.findIndex(x => x.id === id);
   if (idx === -1) return;
-  const l = state.logs[idx];
-  if (l.cat === 'Diesel') {
-    if (l.source === 'MAIN') state.tanks.mainDiesel += l.qty;
-    if (l.source === 'PICKUP') state.tanks.pickupDiesel += l.qty;
-  } else if (l.cat === 'Gasoline') {
-    state.tanks.gasoline += l.qty;
-  } else if (l.cat === 'TRANSFER') {
-    state.tanks.mainDiesel += l.qty;
-    state.tanks.pickupDiesel -= l.qty;
-  }
+  applyLogToTanks(state.logs[idx], +1);
   state.logs.splice(idx, 1);
-  saveState();
-  renderTodayLogs();
-  onEqChange();
-  toast('تم حذف الحركة');
+  saveState(); renderTodayLogs(); renderAllLogs(); onEqChange(); toast('تم حذف الحركة');
+}
+
+function fmtMeters(l) {
+  return [l.afterKm!=null?'km:'+l.afterKm:'', l.afterE!=null?'E:'+l.afterE:'', l.afterP!=null?'P:'+l.afterP:''].filter(Boolean).join(' ') || '-';
 }
 
 function renderTodayLogs() {
@@ -594,39 +518,57 @@ function renderTodayLogs() {
   document.getElementById('todayLabel').textContent = d;
   const list = state.logs.filter(l => l.date === d);
   document.getElementById('todayCount').textContent = list.length;
-  document.getElementById('todayLogsBody').innerHTML = list.slice().reverse().map(l => {
-    const meters = [l.afterKm!=null?'km:'+l.afterKm:'', l.afterE!=null?'E:'+l.afterE:'', l.afterP!=null?'P:'+l.afterP:''].filter(Boolean).join(' ');
-    return `<tr>
-      <td><b>${l.cat}</b></td>
-      <td>${l.eqCode}</td>
-      <td>${l.source||''}</td>
-      <td class="ltr">${l.qty||'-'}</td>
-      <td class="ltr">${meters||'-'}</td>
-      <td><button class="btn btn-sm btn-red" onclick="deleteLog('${l.id}')">✕</button></td>
-    </tr>`;
-  }).join('');
+  document.getElementById('todayLogsBody').innerHTML = list.slice().reverse().map(l => `
+    <tr><td><b>${l.cat}</b></td><td>${l.eqCode}</td><td>${l.source||''}</td><td class="ltr">${l.qty||'-'}</td><td class="ltr">${fmtMeters(l)}</td>
+    <td><button class="btn btn-sm btn-outline" onclick="openEditLog('${l.id}')">✎</button></td>
+    <td><button class="btn btn-sm btn-red" onclick="deleteLog('${l.id}')">✕</button></td></tr>
+  `).join('');
 }
 
-function computeStock() {
-  const t = state.tanks;
-  const totalDiesel = (t.mainDiesel || 0) + (t.pickupDiesel || 0);
-  return { main: t.mainDiesel||0, pickup: t.pickupDiesel||0, totalDiesel, gas: t.gasoline||0 };
+function renderAllLogs() {
+  document.getElementById('allLogsBody').innerHTML = state.logs.slice().reverse().map(l => `
+    <tr><td>${l.date}</td><td><b>${l.cat}</b></td><td>${l.eqCode}</td><td>${l.source||''}</td><td class="ltr">${l.qty||'-'}</td><td class="ltr">${fmtMeters(l)}</td>
+    <td><button class="btn btn-sm btn-outline" onclick="openEditLog('${l.id}')">✎</button></td>
+    <td><button class="btn btn-sm btn-red" onclick="deleteLog('${l.id}')">✕</button></td></tr>
+  `).join('');
 }
 
 function renderStock() {
-  const s = computeStock();
+  const t = state.tanks;
+  const d = document.getElementById('logDate').value;
+  document.getElementById('consDateLabel').textContent = d;
   document.getElementById('stockKpis').innerHTML = `
-    <div class="kpi"><div class="lbl">مازوت رئيسي</div><div class="val ltr">${s.main.toFixed(1)} L</div></div>
-    <div class="kpi"><div class="lbl">بيك أب PU-7</div><div class="val ltr">${s.pickup.toFixed(1)} L</div></div>
-    <div class="kpi"><div class="lbl">إجمالي المازوت</div><div class="val ltr">${s.totalDiesel.toFixed(1)} L</div></div>
-    <div class="kpi"><div class="lbl">بنزين</div><div class="val ltr">${s.gas.toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">مازوت رئيسي</div><div class="val ltr">${(t.mainDiesel||0).toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">بيك أب PU-7</div><div class="val ltr">${(t.pickupDiesel||0).toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">إجمالي المازوت</div><div class="val ltr">${((t.mainDiesel||0)+(t.pickupDiesel||0)).toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">بنزين</div><div class="val ltr">${(t.gasoline||0).toFixed(1)} L</div></div>
+  `;
+  const dayLogs = state.logs.filter(l => l.date === d);
+  const dMain = dayLogs.filter(l => l.cat==='Diesel' && l.source==='MAIN').reduce((a,b)=>a+(b.qty||0),0);
+  const dPickup = dayLogs.filter(l => l.cat==='Diesel' && l.source==='PICKUP').reduce((a,b)=>a+(b.qty||0),0);
+  const dExt = dayLogs.filter(l => l.cat==='Diesel' && l.source==='EXTERNAL').reduce((a,b)=>a+(b.qty||0),0);
+  const gDay = dayLogs.filter(l => l.cat==='Gasoline').reduce((a,b)=>a+(b.qty||0),0);
+  document.getElementById('dailyConsKpis').innerHTML = `
+    <div class="kpi"><div class="lbl">مازوت (خزان رئيسي)</div><div class="val ltr">${dMain.toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">مازوت (بيك أب)</div><div class="val ltr">${dPickup.toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">مجموع المازوت (شامل خارجي ${dExt.toFixed(0)})</div><div class="val ltr">${(dMain+dPickup+dExt).toFixed(1)} L</div></div>
+    <div class="kpi"><div class="lbl">بنزين اليوم</div><div class="val ltr">${gDay.toFixed(1)} L</div></div>
   `;
   const lastMC = state.meterChecks[state.meterChecks.length - 1];
-  const prevD = lastMC ? lastMC.endD : state.tanks.dieselPumpMeter;
-  const prevG = lastMC ? lastMC.endG : state.tanks.gasolinePumpMeter;
-  document.getElementById('prevDPump').textContent = prevD;
-  document.getElementById('prevGPump').textContent = prevG;
+  document.getElementById('prevDPump').textContent = lastMC ? lastMC.endD : t.dieselPumpMeter;
+  document.getElementById('prevGPump').textContent = lastMC ? lastMC.endG : t.gasolinePumpMeter;
   updateMeterCheckPreview();
+
+  document.getElementById('closingBody').innerHTML = state.meterChecks.slice().reverse().map(mc => `
+    <tr><td>${mc.date}</td><td class="ltr">${(mc.endD-mc.prevD).toFixed(1)} L</td><td class="ltr">${(mc.endG-mc.prevG).toFixed(1)} L</td>
+    <td class="ltr">${(mc.mainDiesel??t.mainDiesel).toFixed(1)}</td><td class="ltr">${(mc.pickupDiesel??t.pickupDiesel).toFixed(1)}</td><td class="ltr">${(mc.gasoline??t.gasoline).toFixed(1)}</td>
+    <td class="ltr">${(mc.diffD??0).toFixed(1)}</td></tr>
+  `).join('') || '<tr><td colspan="7">لا يوجد إغلاق يومي مسجّل بعد</td></tr>';
+
+  document.getElementById('receiptsBody').innerHTML = state.receipts.slice().reverse().map(r => `
+    <tr><td>${r.date}</td><td>${r.fuel}</td><td class="ltr">${r.slip}</td><td class="ltr">${r.wL.toFixed(1)}</td><td class="ltr">${r.cred.toFixed(1)}</td>
+    <td class="ltr">${r.dipBefore??'-'} / ${r.dipAfter??'-'}</td></tr>
+  `).join('') || '<tr><td colspan="6">لا توجد استلامات مسجّلة بعد</td></tr>';
 }
 
 function updateMeterCheckPreview() {
@@ -634,46 +576,30 @@ function updateMeterCheckPreview() {
   const lastMC = state.meterChecks[state.meterChecks.length - 1];
   const prevD = lastMC ? lastMC.endD : state.tanks.dieselPumpMeter;
   const prevG = lastMC ? lastMC.endG : state.tanks.gasolinePumpMeter;
-  const endD = numOrNull('endDPump');
-  const endG = numOrNull('endGPump');
-
+  const endD = numOrNull('endDPump'), endG = numOrNull('endGPump');
   const dLogsMain = state.logs.filter(l => l.date === d && ((l.cat==='Diesel'&&l.source==='MAIN') || l.cat==='TRANSFER')).reduce((a,b)=>a+(b.qty||0),0);
   const gLogs = state.logs.filter(l => l.date === d && l.cat==='Gasoline').reduce((a,b)=>a+(b.qty||0),0);
-
-  let html = `<div>مسجّل مازوت رئيسي+تحويل اليوم: <b class="ltr">${dLogsMain.toFixed(1)} L</b> | مسجّل بنزين: <b class="ltr">${gLogs.toFixed(1)} L</b></div>`;
-  if (endD != null) {
-    const deltaD = endD - prevD;
-    const diffD = dLogsMain - deltaD;
-    html += `<div>فرق طرمبة المازوت: <b class="ltr">${deltaD.toFixed(1)} L</b> | الانحراف: <span class="pill ${Math.abs(diffD)<=5?'pill-green':'pill-red'} ltr">${diffD.toFixed(1)} L</span></div>`;
-  }
-  if (endG != null) {
-    const deltaG = endG - prevG;
-    const diffG = gLogs - deltaG;
-    html += `<div>فرق طرمبة البنزين: <b class="ltr">${deltaG.toFixed(1)} L</b> | الانحراف: <span class="pill ${Math.abs(diffG)<=5?'pill-green':'pill-red'} ltr">${diffG.toFixed(1)} L</span></div>`;
-  }
+  let html = `<div>مسجّل مازوت رئيسي+تحويل: <b class="ltr">${dLogsMain.toFixed(1)} L</b> | بنزين: <b class="ltr">${gLogs.toFixed(1)} L</b></div>`;
+  if (endD != null) { const diffD = dLogsMain - (endD - prevD); html += `<div>فرق مازوت: <b class="ltr">${(endD-prevD).toFixed(1)}</b> | انحراف: <span class="pill ${Math.abs(diffD)<=5?'pill-green':'pill-red'} ltr">${diffD.toFixed(1)} L</span></div>`; }
+  if (endG != null) { const diffG = gLogs - (endG - prevG); html += `<div>فرق بنزين: <b class="ltr">${(endG-prevG).toFixed(1)}</b> | انحراف: <span class="pill ${Math.abs(diffG)<=5?'pill-green':'pill-red'} ltr">${diffG.toFixed(1)} L</span></div>`; }
   document.getElementById('meterCheckResult').innerHTML = html;
 }
 
 function saveMeterCheck() {
   const d = document.getElementById('logDate').value;
-  const endD = numOrNull('endDPump');
-  const endG = numOrNull('endGPump');
-  if (endD == null && endG == null) return toast('أدخل قراءة طرمبة واحدة على الأقل');
   const lastMC = state.meterChecks[state.meterChecks.length - 1];
   const prevD = lastMC ? lastMC.endD : state.tanks.dieselPumpMeter;
   const prevG = lastMC ? lastMC.endG : state.tanks.gasolinePumpMeter;
-  state.meterChecks.push({ date: d, prevD, endD: endD ?? prevD, prevG, endG: endG ?? prevG });
-  saveState();
-  toast('تم حفظ تقفيل اليوم');
+  const endD = numOrNull('endDPump'), endG = numOrNull('endGPump');
+  if (endD == null && endG == null) return toast('أدخل قراءة طرمبة واحدة على الأقل');
+  const dLogsMain = state.logs.filter(l => l.date === d && ((l.cat==='Diesel'&&l.source==='MAIN') || l.cat==='TRANSFER')).reduce((a,b)=>a+(b.qty||0),0);
+  state.meterChecks.push({ date: d, prevD, endD: endD??prevD, prevG, endG: endG??prevG, diffD: endD!=null?(dLogsMain-(endD-prevD)):0, mainDiesel: state.tanks.mainDiesel, pickupDiesel: state.tanks.pickupDiesel, gasoline: state.tanks.gasoline });
+  saveState(); renderStock(); toast('تم حفظ الإغلاق اليومي');
 }
 
 function calcWeightLiters() {
-  const win = numOrNull('recWin');
-  const wout = numOrNull('recWout');
-  const dens = numOrNull('recDensity');
-  if (win != null && wout != null && dens && dens > 0) {
-    document.getElementById('recWeightL').value = ((win - wout) / dens).toFixed(1);
-  }
+  const win = numOrNull('recWin'), wout = numOrNull('recWout'), dens = numOrNull('recDensity');
+  if (win != null && wout != null && dens > 0) document.getElementById('recWeightL').value = ((win - wout) / dens).toFixed(1);
 }
 
 function saveReceipt() {
@@ -683,146 +609,170 @@ function saveReceipt() {
   const wL = (win != null && wout != null && dens > 0) ? (win - wout) / dens : slip;
   const cred = wL > 0 ? wL : slip;
   if (cred <= 0) return toast('أدخل كمية السند أو الوزن');
-  if (fuel === 'DIESEL') state.tanks.mainDiesel += cred;
-  else state.tanks.gasoline += cred;
-  state.receipts.push({ date: document.getElementById('logDate').value, fuel, slip, wL, cred });
-  saveState();
-  renderStock();
-  toast('تم تسجيل الاستلام (' + cred.toFixed(1) + ' L)');
-}
-
-function getOilStatus(eq) {
-  if (!eq.oilInterval || eq.lastOilMeter == null) return { code: 'UNSET', label: 'غير محدّد', cls: 'pill-amber' };
-  const cur = getLatestMeters(eq.code);
-  const meter = eq.oilUnit === 'M' ? cur.km : (eq.oilUnit === 'P' ? cur.p : cur.e);
-  if (meter == null) return { code: 'UNSET', label: 'غير محدّد', cls: 'pill-amber' };
-  const dueAt = eq.lastOilMeter + eq.oilInterval;
-  const rem = dueAt - meter;
-  if (rem <= 0) return { code: 'OVERDUE', label: 'متأخر (' + rem.toFixed(0) + ')', cls: 'pill-red' };
-  if (rem <= eq.oilInterval * 0.15) return { code: 'DUE', label: 'قريب (' + rem.toFixed(0) + ')', cls: 'pill-amber' };
-  return { code: 'OK', label: 'سليم (' + rem.toFixed(0) + ')', cls: 'pill-green' };
+  if (fuel === 'DIESEL') state.tanks.mainDiesel += cred; else state.tanks.gasoline += cred;
+  state.receipts.push({ date: document.getElementById('logDate').value, fuel, slip, wL, cred, dipBefore: numOrNull('recDipBefore'), dipAfter: numOrNull('recDipAfter') });
+  saveState(); renderStock(); toast('تم تسجيل الاستلام');
 }
 
 function renderFleet() {
+  const monthPrefix = (document.getElementById('logDate').value || '').slice(0,7);
+  const empList = state.equipment.filter(e => e.category === 'EMP' || e.quota != null);
+  
+  const extList = state.equipment.filter(e => e.category === 'EXT');
+  const extEl = document.getElementById('extBody');
+  if (extEl) {
+    extEl.innerHTML = extList.map(eq => {
+      const used = state.logs.filter(l => l.eqCode === eq.code && l.cat === 'Gasoline' && (l.date||'').startsWith(monthPrefix)).reduce((a,b)=>a+(b.qty||0),0);
+      return `<tr><td><b>${eq.code}</b></td><td>${eq.name}</td><td class="ltr">${used.toFixed(1)} L</td><td>${eq.notes||''}</td><td><button class="btn btn-sm btn-outline" onclick="openEditEquipment('${eq.code}')">✎</button></td></tr>`;
+    }).join('') || '<tr><td colspan="5">لا يوجد بنود خارجية/يومية</td></tr>';
+  }
+
+  document.getElementById('quotasBody').innerHTML = empList.map(eq => {
+    const used = state.logs.filter(l => l.eqCode === eq.code && l.cat === 'Gasoline' && (l.date||'').startsWith(monthPrefix)).reduce((a,b)=>a+(b.qty||0),0);
+    const q = eq.quota || 0;
+    const rem = q - used;
+    return `<tr><td><b>${eq.code}</b></td><td>${eq.name}</td><td class="ltr">${q} L</td><td class="ltr">${used.toFixed(1)} L</td>
+    <td><span class="pill ${rem<0?'pill-red':'pill-green'} ltr">${rem.toFixed(1)} L</span></td>
+    <td><button class="btn btn-sm btn-outline" onclick="openEditEquipment('${eq.code}')">✎</button></td></tr>`;
+  }).join('');
+
   const q = (document.getElementById('fleetSearch').value || '').trim().toLowerCase();
   const flt = document.getElementById('fleetFilter').value;
-  let ov=0, du=0, ok=0, un=0;
+  let ov=0,du=0,ok=0,un=0;
   const rows = state.equipment.map(eq => {
-    const st = getOilStatus(eq);
-    if (st.code==='OVERDUE') ov++; else if (st.code==='DUE') du++; else if (st.code==='OK') ok++; else un++;
-    return { eq, st };
-  });
-  document.getElementById('fleetSummary').innerHTML = `
-    <div class="kpi"><div class="lbl">متأخر</div><div class="val" style="color:var(--red)">${ov}</div></div>
-    <div class="kpi"><div class="lbl">قريب</div><div class="val" style="color:var(--amber)">${du}</div></div>
-    <div class="kpi"><div class="lbl">سليم</div><div class="val" style="color:var(--green)">${ok}</div></div>
-    <div class="kpi"><div class="lbl">غير محدّد</div><div class="val">${un}</div></div>
-  `;
-  const filtered = rows.filter(({eq, st}) => {
-    if (flt !== 'ALL' && st.code !== flt) return false;
-    if (!q) return true;
-    return (eq.code + ' ' + eq.name).toLowerCase().includes(q);
-  });
-  document.getElementById('fleetBody').innerHTML = filtered.map(({eq, st}) => {
     const cur = getLatestMeters(eq.code);
-    const mStr = [cur.km!=null?'km:'+cur.km:'', cur.e!=null?'E:'+cur.e:'', cur.p!=null?'P:'+cur.p:''].filter(Boolean).join(' / ') || '-';
-    return `<tr>
-      <td><b>${eq.code}</b></td>
-      <td>${eq.name}</td>
-      <td>${eq.fuel}</td>
-      <td class="ltr">${mStr}</td>
-      <td class="ltr">${eq.lastOilMeter ?? '-'}</td>
-      <td class="ltr">${eq.oilInterval ?? '-'}</td>
-      <td><span class="pill ${st.cls}">${st.label}</span></td>
-      <td><button class="btn btn-sm btn-outline" onclick="openEqHistory('${eq.code}')">سجل</button></td>
-    </tr>`;
-  }).join('');
+    const m = eq.oilUnit==='M'?cur.km:(eq.oilUnit==='P'?cur.p:cur.e);
+    let st = { code:'UNSET', label:'غير محدّد', cls:'pill-amber' };
+    if (eq.oilInterval && eq.lastOilMeter!=null && m!=null) {
+      const rem = (eq.lastOilMeter + eq.oilInterval) - m;
+      if (rem<=0) st={code:'OVERDUE',label:'متأخر ('+rem.toFixed(0)+')',cls:'pill-red'};
+      else if (rem<=eq.oilInterval*0.15) st={code:'DUE',label:'قريب ('+rem.toFixed(0)+')',cls:'pill-amber'};
+      else st={code:'OK',label:'سليم ('+rem.toFixed(0)+')',cls:'pill-green'};
+    }
+    if (st.code==='OVERDUE')ov++; else if (st.code==='DUE')du++; else if (st.code==='OK')ok++; else un++;
+    return {eq, cur, st};
+  });
+  document.getElementById('fleetSummary').innerHTML = `<div class="kpi"><div class="lbl">متأخر</div><div class="val" style="color:var(--red)">${ov}</div></div><div class="kpi"><div class="lbl">قريب</div><div class="val" style="color:var(--amber)">${du}</div></div><div class="kpi"><div class="lbl">سليم</div><div class="val" style="color:var(--green)">${ok}</div></div><div class="kpi"><div class="lbl">غير محدّد</div><div class="val">${un}</div></div>`;
+  document.getElementById('fleetBody').innerHTML = rows.filter(r => (flt==='ALL'||r.st.code===flt) && (!q||(r.eq.code+' '+r.eq.name).toLowerCase().includes(q))).map(r => `
+    <tr><td><b>${r.eq.code}</b></td><td>${r.eq.name}</td><td>${r.eq.fuel}</td><td class="ltr">E:${r.eq.startE??'-'} / km:${r.eq.startKm??'-'}</td>
+    <td class="ltr">${r.eq.lastOilMeter??'-'}</td><td class="ltr">${r.eq.oilInterval??'-'}</td><td><span class="pill ${r.st.cls}">${r.st.label}</span></td>
+    <td><button class="btn btn-sm btn-outline" onclick="openEditEquipment('${r.eq.code}')">✎</button></td></tr>
+  `).join('');
 }
 
-function openEqHistory(code) {
-  const eq = state.equipment.find(e => e.code === code);
-  const logs = state.logs.filter(l => l.eqCode === code).slice().reverse();
-  document.getElementById('modalTitle').textContent = eq.code + ' — ' + eq.name;
-  document.getElementById('modalBody').innerHTML = `
-    <p><b>المجموعة:</b> ${eq.group} | <b>نقاط التشحيم:</b> ${eq.greasePoints || '-'}</p>
-    <table><thead><tr><th>التاريخ</th><th>النوع</th><th>الكمية</th><th>ملاحظات</th></tr></thead>
-    <tbody>${logs.map(l => `<tr><td>${l.date}</td><td>${l.cat}</td><td class="ltr">${l.qty||'-'}</td><td>${l.notes||''}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد حركات بعد</td></tr>'}</tbody></table>
-  `;
-  document.getElementById('eqModal').classList.remove('hidden');
+function openAddEquipment(cat) {
+  document.getElementById('modalTitle').textContent = cat==='EMP' ? 'إضافة موظف لحصة البنزين' : 'إضافة آلية جديدة';
+  const nextEmp = cat==='EXT' ? ('EXT-' + String(state.equipment.filter(e=>e.code.startsWith('EXT-')).length + 1).padStart(2,'0')) : ('EMP-' + String(state.equipment.filter(e=>e.code.startsWith('EMP-')).length + 1).padStart(2,'0'));
+  document.getElementById('modalBody').innerHTML = eqFormHtml({ code: cat==='EMP'?nextEmp:'', name:'', category:cat, group:cat==='EMP'?'Employee Quota':'Excavator', status:'Active', fuel:cat==='EMP'?'Gasoline':'Diesel', trackM:cat!=='EMP', trackE:cat!=='EMP', trackP:false, inPetrol:true, inGreaseOil:cat!=='EMP', quota:cat==='EMP'?20:null }, false);
+  document.getElementById('modalBg').classList.remove('hidden');
 }
-function closeEqModal() { document.getElementById('eqModal').classList.add('hidden'); }
+
+function openEditEquipment(code) {
+  const eq = state.equipment.find(e => e.code === code);
+  if (!eq) return;
+  document.getElementById('modalTitle').textContent = 'تعديل البند — ' + eq.code;
+  document.getElementById('modalBody').innerHTML = eqFormHtml(eq, true);
+  document.getElementById('modalBg').classList.remove('hidden');
+}
+
+function eqFormHtml(eq, isEdit) {
+  return `
+    <div class="grid-2">
+      <div><label>الكود</label><input type="text" id="eqCode" value="${eq.code||''}" ${isEdit?'readonly':''} /></div>
+      <div><label>الاسم</label><input type="text" id="eqName" value="${(eq.name||'').replace(/"/g,'&quot;')}" /></div>
+      <div><label>الفئة</label><select id="eqCat"><option ${eq.category==='FLEET'?'selected':''}>FLEET</option><option ${eq.category==='EMP'?'selected':''}>EMP</option><option ${eq.category==='SUP'?'selected':''}>SUP</option><option ${eq.category==='OWN'?'selected':''}>OWN</option><option ${eq.category==='GEN'?'selected':''}>GEN</option><option ${eq.category==='EXT'?'selected':''}>EXT</option></select></div>
+      <div><label>الوقود</label><select id="eqFuel"><option ${eq.fuel==='Diesel'?'selected':''}>Diesel</option><option ${eq.fuel==='Gasoline'?'selected':''}>Gasoline</option></select></div>
+      <div><label>Start km</label><input type="number" step="0.1" id="eqStartKm" value="${eq.startKm??''}" /></div>
+      <div><label>Start Eng Hrs</label><input type="number" step="0.1" id="eqStartE" value="${eq.startE??''}" /></div>
+      <div><label>Start Pump Hrs</label><input type="number" step="0.1" id="eqStartP" value="${eq.startP??''}" /></div>
+      <div><label>Last Oil Meter</label><input type="number" step="0.1" id="eqLastOil" value="${eq.lastOilMeter??''}" /></div>
+      <div><label>Oil Interval</label><input type="number" step="1" id="eqOilInt" value="${eq.oilInterval??''}" /></div>
+      <div><label>حصة البنزين الشهرية (L)</label><input type="number" step="1" id="eqQuota" value="${eq.quota??''}" /></div>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;">
+      <label><input type="checkbox" id="eqTrackM" ${eq.trackM?'checked':''} /> Track km</label>
+      <label><input type="checkbox" id="eqTrackE" ${eq.trackE?'checked':''} /> Track Eng</label>
+      <label><input type="checkbox" id="eqTrackP" ${eq.trackP?'checked':''} /> Track Pump</label>
+    </div>
+    <button class="btn btn-green" style="margin-top:12px;width:100%;" onclick="saveEquipment(${isEdit})">💾 حفظ البند</button>
+  `;
+}
+
+function saveEquipment(isEdit) {
+  const pNum = id => { const v = document.getElementById(id).value; return v===''?null:Number(v); };
+  const code = document.getElementById('eqCode').value.trim();
+  const name = document.getElementById('eqName').value.trim();
+  if (!code || !name) return toast('أدخل الكود والاسم');
+  let eq = state.equipment.find(e => e.code === code);
+  if (!eq) {
+    eq = { code, group:'Custom', status:'Active', inPetrol:true, inGreaseOil:true, oilUnit:'E', oilType:'', greasePoints:'', notes:'' };
+    state.equipment.push(eq);
+  }
+  eq.name = name;
+  eq.category = document.getElementById('eqCat').value;
+  eq.fuel = document.getElementById('eqFuel').value;
+  eq.startKm = pNum('eqStartKm'); eq.startE = pNum('eqStartE'); eq.startP = pNum('eqStartP');
+  eq.lastOilMeter = pNum('eqLastOil'); eq.oilInterval = pNum('eqOilInt'); eq.quota = pNum('eqQuota');
+  eq.trackM = document.getElementById('eqTrackM').checked;
+  eq.trackE = document.getElementById('eqTrackE').checked;
+  eq.trackP = document.getElementById('eqTrackP').checked;
+  saveState(); closeModal(); filterEqList(); renderFleet(); toast('تم حفظ البند');
+}
+
+function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
 
 function buildReportText() {
   const d = document.getElementById('logDate').value;
-  const s = computeStock();
   const list = state.logs.filter(l => l.date === d);
-  const dTotal = list.filter(l => l.cat==='Diesel' && l.source!=='EXTERNAL').reduce((a,b)=>a+(b.qty||0),0);
-  const gTotal = list.filter(l => l.cat==='Gasoline').reduce((a,b)=>a+(b.qty||0),0);
-  const overdue = state.equipment.filter(e => getOilStatus(e).code === 'OVERDUE').map(e => e.code);
+  const dMain = list.filter(l => l.cat==='Diesel' && l.source==='MAIN').reduce((a,b)=>a+(b.qty||0),0);
+  const dPickup = list.filter(l => l.cat==='Diesel' && l.source==='PICKUP').reduce((a,b)=>a+(b.qty||0),0);
+  const gDay = list.filter(l => l.cat==='Gasoline').reduce((a,b)=>a+(b.qty||0),0);
   const txt = [
-    `📊 تقرير Fala Petrol v_9_3 — ${d}`,
-    `🛢️ مازوت رئيسي: ${s.main.toFixed(1)} L | بيك أب: ${s.pickup.toFixed(1)} L`,
-    `⛽ بنزين: ${s.gas.toFixed(1)} L`,
-    `📈 مصروف اليوم: مازوت ${dTotal.toFixed(1)} L | بنزين ${gTotal.toFixed(1)} L | حركات: ${list.length}`,
-    `🔴 غيار زيت متأخر (${overdue.length}): ${overdue.slice(0,15).join(', ') || 'لا يوجد'}`
+    `📊 تقرير Fala Petrol v_9_5 — ${d}`,
+    `🛢️ رصيد مازوت رئيسي: ${state.tanks.mainDiesel.toFixed(1)} L | بيك أب: ${state.tanks.pickupDiesel.toFixed(1)} L`,
+    `⛽ رصيد بنزين: ${state.tanks.gasoline.toFixed(1)} L`,
+    `📈 استهلاك اليوم: مازوت رئيسي ${dMain.toFixed(1)} L | بيك أب ${dPickup.toFixed(1)} L | مجموع ${ (dMain+dPickup).toFixed(1) } L | بنزين ${gDay.toFixed(1)} L`
   ].join('\n');
   document.getElementById('reportBox').value = txt;
   return txt;
 }
 
-function shareWhatsApp() {
-  const txt = buildReportText();
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+async function shareBackupWhatsAppDirect() {
+  const jsonStr = JSON.stringify(state, null, 2);
+  const file = new File([jsonStr], `Fala_Petrol_v_9_5_Backup_${document.getElementById('logDate').value}.json`, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Fala Petrol Backup' }); return; } catch {}
+  }
+  const summary = buildReportText() + '\n--- JSON ---\n' + JSON.stringify(state).slice(0, 1400);
+  window.open('https://wa.me/?text=' + encodeURIComponent(summary), '_blank');
 }
-function copyReport() {
-  navigator.clipboard?.writeText(buildReportText());
-  toast('تم نسخ التقرير');
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Fala_Petrol_v_9_5_Backup.json'; a.click();
 }
+function restoreBackupJSON(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { state = JSON.parse(r.result); saveState(); filterEqList(); renderTodayLogs(); renderStock(); renderFleet(); toast('تم الاسترجاع'); } catch { toast('ملف غير صالح'); } };
+  r.readAsText(f);
+}
+function shareWhatsApp() { window.open('https://wa.me/?text=' + encodeURIComponent(buildReportText()), '_blank'); }
+function copyReport() { navigator.clipboard?.writeText(buildReportText()); toast('تم النسخ'); }
 function exportCSV() {
   const hdr = ['Date','Category','Equipment','Name','Source','Qty','AfterKm','AfterE','AfterP','Notes'];
   const lines = [hdr.join(',')].concat(state.logs.map(l => hdr.map(h => JSON.stringify(l[h.charAt(0).toLowerCase()+h.slice(1)] ?? '')).join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Fala_Petrol_v_9_3_Logs.csv';
-  a.click();
-}
-function exportBackupJSON() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Fala_Petrol_v_9_3_Backup.json';
-  a.click();
-}
-function restoreBackupJSON(ev) {
-  const f = ev.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      state = JSON.parse(r.result);
-      saveState();
-      filterEqList(); renderTodayLogs(); renderStock(); renderFleet();
-      toast('تم استرجاع النسخة الاحتياطية');
-    } catch { toast('ملف غير صالح'); }
-  };
-  r.readAsText(f);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Fala_Petrol_v_9_5_Logs.csv'; a.click();
 }
 function resetToInitial() {
   if (!adminUnlocked) return toast('افتح وضع الإدارة (PIN) أولاً');
-  if (!confirm('إعادة الضبط إلى البيانات الأولية المحمّلة ومسح الحركات؟')) return;
-  state = defaultState();
-  saveState();
-  filterEqList(); renderTodayLogs(); renderStock(); renderFleet();
-  toast('تمت الإعادة إلى v_9_3 Initial Data');
+  if (!confirm('إعادة الضبط إلى v_9_5؟')) return;
+  state = defaultState(); saveState(); filterEqList(); renderTodayLogs(); renderStock(); renderFleet(); toast('تمت الإعادة');
 }
-
 (function init() {
-  const today = new Date().toISOString().slice(0,10);
-  document.getElementById('logDate').value = today;
-  updateHeaderCount();
-  filterEqList();
-  renderTodayLogs();
+  document.getElementById('logDate').value = '2026-12-31';
+  updateHeaderCount(); filterEqList(); renderTodayLogs();
 })();
 </script>
 </body>
